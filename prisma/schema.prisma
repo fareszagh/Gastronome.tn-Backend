@@ -1,0 +1,245 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum UserRole {
+  ADMIN
+  RESTAURANT
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum DeliveryStatus {
+  PENDING
+  ASSIGNED
+  IN_TRANSIT
+  DELIVERED
+  FAILED
+}
+
+model User {
+  id         String   @id @default(uuid())
+  firstName  String
+  lastName   String
+  email      String   @unique
+  password   String
+  phone      String?
+  role       UserRole @default(RESTAURANT)
+
+  restaurant Restaurant?
+  admin      Admin?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Admin {
+  id      String @id @default(uuid())
+  userId  String @unique
+
+  user    User   @relation(fields: [userId], references: [id])
+}
+
+model Supplier {
+  id           String    @id @default(uuid())
+  userId       String    @unique
+  companyName  String
+  address      String
+  approved     Boolean   @default(false)
+
+
+  products     Product[]
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Restaurant {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+
+  businessName  String
+  address       String
+  taxNumber     String?
+
+  user          User     @relation(fields: [userId], references: [id])
+
+  cart          Cart?
+  orders        Order[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+
+  products  Product[]
+
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  price         Decimal   @db.Decimal(10,2)
+  unit          String
+  stockQuantity Int
+
+  supplierId    String
+  categoryId    String
+
+  supplier      Supplier  @relation(fields: [supplierId], references: [id])
+  category      Category  @relation(fields: [categoryId], references: [id])
+
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([supplierId])
+  @@index([categoryId])
+}
+
+model Cart {
+  id            String      @id @default(uuid())
+  total         Decimal     @db.Decimal(10,2)
+
+  restaurantId  String      @unique
+
+  restaurant    Restaurant  @relation(fields: [restaurantId], references: [id])
+
+  items         CartItem[]
+
+  createdAt     DateTime @default(now())
+}
+
+model CartItem {
+  id         String   @id @default(uuid())
+
+  cartId     String
+  productId  String
+
+  quantity   Int
+
+  cart       Cart      @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product    Product   @relation(fields: [productId], references: [id])
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id             String       @id @default(uuid())
+  orderDate      DateTime     @default(now())
+  totalAmount    Decimal      @db.Decimal(10,2)
+  status         OrderStatus
+
+  restaurantId   String
+
+  restaurant     Restaurant   @relation(fields: [restaurantId], references: [id])
+
+  items          OrderItem[]
+  payment        Payment?
+  delivery       Delivery?
+  invoice        Invoice?
+
+  createdAt      DateTime @default(now())
+
+  @@index([restaurantId])
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+
+  orderId    String
+  productId  String
+
+  quantity   Int
+  unitPrice  Decimal  @db.Decimal(10,2)
+  subtotal   Decimal  @db.Decimal(10,2)
+
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product    Product  @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+}
+
+model Payment {
+  id          String        @id @default(uuid())
+  amount      Decimal       @db.Decimal(10,2)
+  method      PaymentMethod
+  status      PaymentStatus
+
+  orderId      String @unique
+
+  order        Order  @relation(fields: [orderId], references: [id])
+
+  createdAt    DateTime @default(now())
+}
+
+model Delivery {
+  id                String          @id @default(uuid())
+  scheduledDate     DateTime
+  status            DeliveryStatus
+  proofOfDelivery   String?
+
+  orderId           String @unique
+  deliveryAgentId   String?
+
+  order             Order          @relation(fields: [orderId], references: [id])
+
+  deliveryAgent     DeliveryAgent? @relation(fields: [deliveryAgentId], references: [id])
+
+  createdAt         DateTime @default(now())
+}
+
+model DeliveryAgent {
+  id          String      @id @default(uuid())
+  name        String
+  phone       String
+
+  deliveries  Delivery[]
+}
+
+model Invoice {
+  id             String   @id @default(uuid())
+  invoiceNumber  String   @unique
+  issueDate      DateTime
+  amount         Decimal  @db.Decimal(10,2)
+
+  orderId        String   @unique
+
+  order          Order    @relation(fields: [orderId], references: [id])
+
+  createdAt      DateTime @default(now())
+}
