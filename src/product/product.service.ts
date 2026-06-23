@@ -5,13 +5,12 @@ import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
 export class ProductService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   create(createProductDto: CreateProductDto) {
     return this.prisma.product.create({
       data: createProductDto,
       include: {
-        supplier: true,
         category: true,
       },
     });
@@ -20,7 +19,6 @@ export class ProductService {
   findAll() {
     return this.prisma.product.findMany({
       include: {
-        supplier: true,
         category: true,
       },
     });
@@ -30,7 +28,6 @@ export class ProductService {
     return this.prisma.product.findUnique({
       where: { id },
       include: {
-        supplier: true,
         category: true,
       },
     });

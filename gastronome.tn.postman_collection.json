@@ -218,6 +218,657 @@
           }
         }
       ]
+    },
+    {
+      "name": "Restaurants",
+      "item": [
+        {
+          "name": "Create Restaurant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessName\": \"My Restaurant\",\n  \"address\": \"123 Main St\",\n  \"taxNumber\": \"12345678\",\n  \"user\": { \"connect\": { \"id\": \"USER_ID_HERE\" } }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/restaurant",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "restaurant"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Restaurants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/restaurant",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "restaurant"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Restaurant by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/restaurant/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "restaurant",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "RESTAURANT_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Restaurant",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessName\": \"Updated Restaurant Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/restaurant/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "restaurant",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "RESTAURANT_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Restaurant",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/restaurant/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "restaurant",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "RESTAURANT_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Category\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/category",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CATEGORY_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Category Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/category/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CATEGORY_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CATEGORY_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carts",
+      "item": [
+        {
+          "name": "Create Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total\": 0.00,\n  \"restaurant\": { \"connect\": { \"id\": \"RESTAURANT_ID_HERE\" } }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Carts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cart by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CART_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Cart",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total\": 100.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CART_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CART_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart Items",
+      "item": [
+        {
+          "name": "Create Cart Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cart\": { \"connect\": { \"id\": \"CART_ID_HERE\" } },\n  \"product\": { \"connect\": { \"id\": \"PRODUCT_ID_HERE\" } },\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart-item",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart-item"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Cart Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart-item",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart-item"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cart Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart-item/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart-item",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CART_ITEM_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart-item/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart-item",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CART_ITEM_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Cart Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart-item/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart-item",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CART_ITEM_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"totalAmount\": 150.00,\n  \"status\": \"PENDING\",\n  \"restaurant\": { \"connect\": { \"id\": \"RESTAURANT_ID_HERE\" } }\n}" },
+            "url": { "raw": "{{base_url}}/order", "host": ["{{base_url}}"], "path": ["order"] }
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/order", "host": ["{{base_url}}"], "path": ["order"] } }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/order/:id", "host": ["{{base_url}}"], "path": ["order", ":id"], "variable": [{ "key": "id", "value": "ORDER_ID_HERE" }] } }
+        },
+        {
+          "name": "Update Order",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"COMPLETED\"\n}" }, "url": { "raw": "{{base_url}}/order/:id", "host": ["{{base_url}}"], "path": ["order", ":id"], "variable": [{ "key": "id", "value": "ORDER_ID_HERE" }] } }
+        },
+        {
+          "name": "Delete Order",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/order/:id", "host": ["{{base_url}}"], "path": ["order", ":id"], "variable": [{ "key": "id", "value": "ORDER_ID_HERE" }] } }
+        }
+      ]
+    },
+    {
+      "name": "Order Items",
+      "item": [
+        {
+          "name": "Create Order Item",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"quantity\": 2,\n  \"unitPrice\": 25.00,\n  \"subtotal\": 50.00,\n  \"order\": { \"connect\": { \"id\": \"ORDER_ID_HERE\" } },\n  \"product\": { \"connect\": { \"id\": \"PRODUCT_ID_HERE\" } }\n}" }, "url": { "raw": "{{base_url}}/order-item", "host": ["{{base_url}}"], "path": ["order-item"] } }
+        },
+        {
+          "name": "Get All Order Items",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/order-item", "host": ["{{base_url}}"], "path": ["order-item"] } }
+        },
+        {
+          "name": "Get Order Item by ID",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/order-item/:id", "host": ["{{base_url}}"], "path": ["order-item", ":id"], "variable": [{ "key": "id", "value": "ORDER_ITEM_ID_HERE" }] } }
+        },
+        {
+          "name": "Update Order Item",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"quantity\": 3\n}" }, "url": { "raw": "{{base_url}}/order-item/:id", "host": ["{{base_url}}"], "path": ["order-item", ":id"], "variable": [{ "key": "id", "value": "ORDER_ITEM_ID_HERE" }] } }
+        },
+        {
+          "name": "Delete Order Item",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/order-item/:id", "host": ["{{base_url}}"], "path": ["order-item", ":id"], "variable": [{ "key": "id", "value": "ORDER_ITEM_ID_HERE" }] } }
+        }
+      ]
+    },
+    {
+      "name": "Deliveries",
+      "item": [
+        {
+          "name": "Create Delivery",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"scheduledDate\": \"2026-06-25T14:00:00Z\",\n  \"status\": \"PENDING\",\n  \"order\": { \"connect\": { \"id\": \"ORDER_ID_HERE\" } }\n}" }, "url": { "raw": "{{base_url}}/delivery", "host": ["{{base_url}}"], "path": ["delivery"] } }
+        },
+        {
+          "name": "Get All Deliveries",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/delivery", "host": ["{{base_url}}"], "path": ["delivery"] } }
+        },
+        {
+          "name": "Get Delivery by ID",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/delivery/:id", "host": ["{{base_url}}"], "path": ["delivery", ":id"], "variable": [{ "key": "id", "value": "DELIVERY_ID_HERE" }] } }
+        },
+        {
+          "name": "Update Delivery",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"DELIVERED\"\n}" }, "url": { "raw": "{{base_url}}/delivery/:id", "host": ["{{base_url}}"], "path": ["delivery", ":id"], "variable": [{ "key": "id", "value": "DELIVERY_ID_HERE" }] } }
+        },
+        {
+          "name": "Delete Delivery",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/delivery/:id", "host": ["{{base_url}}"], "path": ["delivery", ":id"], "variable": [{ "key": "id", "value": "DELIVERY_ID_HERE" }] } }
+        }
+      ]
+    },
+    {
+      "name": "Delivery Agents",
+      "item": [
+        {
+          "name": "Create Delivery Agent",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"phone\": \"+21612345678\"\n}" }, "url": { "raw": "{{base_url}}/delivery-agent", "host": ["{{base_url}}"], "path": ["delivery-agent"] } }
+        },
+        {
+          "name": "Get All Delivery Agents",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/delivery-agent", "host": ["{{base_url}}"], "path": ["delivery-agent"] } }
+        },
+        {
+          "name": "Get Delivery Agent by ID",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/delivery-agent/:id", "host": ["{{base_url}}"], "path": ["delivery-agent", ":id"], "variable": [{ "key": "id", "value": "DELIVERY_AGENT_ID_HERE" }] } }
+        },
+        {
+          "name": "Update Delivery Agent",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"phone\": \"+21687654321\"\n}" }, "url": { "raw": "{{base_url}}/delivery-agent/:id", "host": ["{{base_url}}"], "path": ["delivery-agent", ":id"], "variable": [{ "key": "id", "value": "DELIVERY_AGENT_ID_HERE" }] } }
+        },
+        {
+          "name": "Delete Delivery Agent",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/delivery-agent/:id", "host": ["{{base_url}}"], "path": ["delivery-agent", ":id"], "variable": [{ "key": "id", "value": "DELIVERY_AGENT_ID_HERE" }] } }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Create Payment",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"amount\": 150.00,\n  \"method\": \"CREDIT_CARD\",\n  \"status\": \"COMPLETED\",\n  \"order\": { \"connect\": { \"id\": \"ORDER_ID_HERE\" } }\n}" }, "url": { "raw": "{{base_url}}/payment", "host": ["{{base_url}}"], "path": ["payment"] } }
+        },
+        {
+          "name": "Get All Payments",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/payment", "host": ["{{base_url}}"], "path": ["payment"] } }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/payment/:id", "host": ["{{base_url}}"], "path": ["payment", ":id"], "variable": [{ "key": "id", "value": "PAYMENT_ID_HERE" }] } }
+        },
+        {
+          "name": "Update Payment",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"REFUNDED\"\n}" }, "url": { "raw": "{{base_url}}/payment/:id", "host": ["{{base_url}}"], "path": ["payment", ":id"], "variable": [{ "key": "id", "value": "PAYMENT_ID_HERE" }] } }
+        },
+        {
+          "name": "Delete Payment",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/payment/:id", "host": ["{{base_url}}"], "path": ["payment", ":id"], "variable": [{ "key": "id", "value": "PAYMENT_ID_HERE" }] } }
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "Create Invoice",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"invoiceNumber\": \"INV-1001\",\n  \"issueDate\": \"2026-06-23T10:00:00Z\",\n  \"amount\": 150.00,\n  \"order\": { \"connect\": { \"id\": \"ORDER_ID_HERE\" } }\n}" }, "url": { "raw": "{{base_url}}/invoice", "host": ["{{base_url}}"], "path": ["invoice"] } }
+        },
+        {
+          "name": "Get All Invoices",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/invoice", "host": ["{{base_url}}"], "path": ["invoice"] } }
+        },
+        {
+          "name": "Get Invoice by ID",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/invoice/:id", "host": ["{{base_url}}"], "path": ["invoice", ":id"], "variable": [{ "key": "id", "value": "INVOICE_ID_HERE" }] } }
+        },
+        {
+          "name": "Update Invoice",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"amount\": 120.00\n}" }, "url": { "raw": "{{base_url}}/invoice/:id", "host": ["{{base_url}}"], "path": ["invoice", ":id"], "variable": [{ "key": "id", "value": "INVOICE_ID_HERE" }] } }
+        },
+        {
+          "name": "Delete Invoice",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/invoice/:id", "host": ["{{base_url}}"], "path": ["invoice", ":id"], "variable": [{ "key": "id", "value": "INVOICE_ID_HERE" }] } }
+        }
+      ]
     }
   ],
   "variable": [
