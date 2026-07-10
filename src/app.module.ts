@@ -11,10 +11,10 @@ import { OrderModule } from './order/order.module';
 import { OrderItemModule } from './order-item/order-item.module';
 import { PaymentModule } from './payment/payment.module';
 import { DeliveryModule } from './delivery/delivery.module';
-import { DeliveryAgentModule } from './delivery-agent/delivery-agent.module';
 import { InvoiceModule } from './invoice/invoice.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
-  imports: [AuthModule, UsersModule,PrismaModule, ProductModule, RestaurantModule, CategoryModule, CartModule, CartItemModule, OrderModule, OrderItemModule, PaymentModule, DeliveryModule, DeliveryAgentModule, InvoiceModule],
+  imports: [AuthModule, UsersModule, PrismaModule, ProductModule, RestaurantModule, CategoryModule, CartModule, CartItemModule, OrderModule, OrderItemModule, PaymentModule, DeliveryModule, InvoiceModule, AdminModule],
 })
 export class AppModule {}

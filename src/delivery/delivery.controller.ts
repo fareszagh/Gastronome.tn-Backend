@@ -11,9 +11,19 @@ export class DeliveryController {
     return this.deliveryService.create(createDeliveryDto);
   }
 
+  @Post('init/:orderId')
+  initForOrder(@Param('orderId') orderId: string) {
+    return this.deliveryService.initForOrder(orderId);
+  }
+
   @Get()
   findAll() {
     return this.deliveryService.findAll();
+  }
+
+  @Get('by-order/:orderId')
+  findByOrderId(@Param('orderId') orderId: string) {
+    return this.deliveryService.findByOrderId(orderId);
   }
 
   @Get(':id')

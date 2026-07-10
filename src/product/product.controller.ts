@@ -28,6 +28,11 @@ export class ProductController {
     return this.productService.findAll();
   }
 
+  @Get('category/:categoryId')
+  findByCategory(@Param('categoryId') categoryId: string) {
+    return this.productService.findByCategory(categoryId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.productService.findOne(id);

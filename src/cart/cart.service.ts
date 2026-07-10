@@ -15,7 +15,17 @@ export class CartService {
   }
 
   async findOne(id: string) {
-    return this.prisma.cart.findUnique({ where: { id } });
+    return this.prisma.cart.findUnique({
+      where: { id },
+      include: { items: { include: { product: true } } },
+    });
+  }
+
+  async findByRestaurantId(restaurantId: string) {
+    return this.prisma.cart.findUnique({
+      where: { restaurantId },
+      include: { items: { include: { product: true } } },
+    });
   }
 
   async update(id: string, data: Prisma.CartUpdateInput) {

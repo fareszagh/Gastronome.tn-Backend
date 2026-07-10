@@ -24,6 +24,14 @@ export class ProductService {
     });
   }
 
+  findByCategory(categoryId: string) {
+    return this.prisma.product.findMany({
+      where: { categoryId },
+      include: { category: true },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
   findOne(id: string) {
     return this.prisma.product.findUnique({
       where: { id },

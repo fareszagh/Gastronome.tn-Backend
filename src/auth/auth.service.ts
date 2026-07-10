@@ -24,6 +24,23 @@ export class AuthService {
         return safeUser;
     }
 
+    async updateProfile(
+        userId: string,
+        dto: {
+            firstName?: string;
+            lastName?: string;
+            phone?: string;
+            businessName?: string;
+            address?: string;
+            taxNumber?: string;
+        },
+    ) {
+        const updated = await this.usersService.updateProfile(userId, dto);
+        if (!updated) throw new UnauthorizedException();
+        const { password, ...safeUser } = updated;
+        return safeUser;
+    }
+
     
   async logout() {
   return { message: 'Logged out successfully' };
@@ -89,6 +106,7 @@ export class AuthService {
         const payload = {
             sub: user.id,
             email: user.email,
+            role: user.role,
         };
 
         const { password, ...safeUser } = user;

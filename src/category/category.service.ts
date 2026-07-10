@@ -11,11 +11,17 @@ export class CategoryService {
   }
 
   async findAll() {
-    return this.prisma.category.findMany();
+    return this.prisma.category.findMany({
+      include: { _count: { select: { products: true } } },
+      orderBy: { name: 'asc' },
+    });
   }
 
   async findOne(id: string) {
-    return this.prisma.category.findUnique({ where: { id } });
+    return this.prisma.category.findUnique({
+      where: { id },
+      include: { _count: { select: { products: true } } },
+    });
   }
 
   async update(id: string, data: Prisma.CategoryUpdateInput) {

@@ -84,8 +84,10 @@ model Restaurant {
 }
 
 model Category {
-  id   String @id @default(uuid())
-  name String @unique
+  id          String  @id @default(uuid())
+  name        String  @unique
+  imageUrl    String?
+  description String?
 
   products Product[]
 
@@ -95,6 +97,7 @@ model Category {
 model Product {
   id            String  @id @default(uuid())
   name          String
+  imageUrl    String?
   description   String?
   price         Decimal @db.Decimal(10, 2)
   unit          String
@@ -177,10 +180,11 @@ model OrderItem {
 }
 
 model Payment {
-  id     String        @id @default(uuid())
-  amount Decimal       @db.Decimal(10, 2)
-  method PaymentMethod
-  status PaymentStatus
+  id      String        @id @default(uuid())
+  amount  Decimal       @db.Decimal(10, 2)
+  method  PaymentMethod
+  status  PaymentStatus
+  details String?
 
   orderId String @unique
 
@@ -196,22 +200,12 @@ model Delivery {
   proofOfDelivery String?
 
   orderId         String  @unique
-  deliveryAgentId String?
 
   order Order @relation(fields: [orderId], references: [id])
-
-  deliveryAgent DeliveryAgent? @relation(fields: [deliveryAgentId], references: [id])
 
   createdAt DateTime @default(now())
 }
 
-model DeliveryAgent {
-  id    String @id @default(uuid())
-  name  String
-  phone String
-
-  deliveries Delivery[]
-}
 
 model Invoice {
   id            String   @id @default(uuid())

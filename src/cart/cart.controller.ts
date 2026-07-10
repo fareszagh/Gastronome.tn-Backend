@@ -16,6 +16,11 @@ export class CartController {
     return this.cartService.findAll();
   }
 
+  @Get('restaurant/:restaurantId')
+  findByRestaurantId(@Param('restaurantId') restaurantId: string) {
+    return this.cartService.findByRestaurantId(restaurantId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.cartService.findOne(id);

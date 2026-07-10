@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Request, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Request, HttpCode, HttpStatus, Patch, Post, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
 import type { RegisterDto } from './register.dto';
@@ -19,15 +19,21 @@ export class AuthController {
     //@UseGuards(AuthGuard)    @Get('profile')    getProfile(@Request() req){return req.user;}
 
     @UseGuards(AuthGuard)
-@Get('me')
-me(@Request() req) {
-  return this.authService.me(req.user.userId);
-}
+    @Get('me')
+    me(@Request() req) {
+        return this.authService.me(req.user.userId);
+    }
 
     @Post('register')
     register(@Body() registerDto: RegisterDto) {
         return this.authService.register(registerDto);
 
+    }
+
+    @UseGuards(AuthGuard)
+    @Patch('profile')
+    updateProfile(@Request() req, @Body() body: Record<string, any>) {
+        return this.authService.updateProfile(req.user.userId, body);
     }
 
     @UseGuards(AuthGuard)

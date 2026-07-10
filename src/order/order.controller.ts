@@ -6,6 +6,11 @@ import { Prisma } from '../generated/prisma/client';
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 
+  @Post('checkout')
+  checkout(@Body() body: { restaurantId: string; paymentMethod: string; paymentDetails?: Record<string, string> }) {
+    return this.orderService.checkout(body.restaurantId, body.paymentMethod, body.paymentDetails);
+  }
+
   @Post()
   create(@Body() createOrderDto: Prisma.OrderCreateInput) {
     return this.orderService.create(createOrderDto);
@@ -14,6 +19,11 @@ export class OrderController {
   @Get()
   findAll() {
     return this.orderService.findAll();
+  }
+
+  @Get('restaurant/:restaurantId')
+  findByRestaurant(@Param('restaurantId') restaurantId: string) {
+    return this.orderService.findByRestaurantId(restaurantId);
   }
 
   @Get(':id')
