@@ -25,9 +25,19 @@ export class UsersService {
   }) {
     return this.prisma.user.create({
       data: {
-      ...data,
-      role: 'RESTAURANT', // default role
-    },
+        ...data,
+        role: 'RESTAURANT',
+        restaurant: {
+          create: {
+            businessName: `${data.firstName} ${data.lastName}`,
+            address: '',
+            cart: {
+              create: { total: 0 },
+            },
+          },
+        },
+      },
+      include: { restaurant: { include: { cart: true } } },
     });
   }
 
