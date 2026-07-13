@@ -14,6 +14,19 @@ export class RestaurantService {
     return this.prisma.restaurant.findMany();
   }
 
+  async countRestaurantUsers() {
+    const count = await this.prisma.user.count({ where: { role: 'RESTAURANT' } });
+    return { count };
+  }
+
+  async findRestaurantUsers() {
+    return this.prisma.user.findMany({
+      where: { role: 'RESTAURANT' },
+      include: { restaurant: true },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
   async findOne(id: string) {
     return this.prisma.restaurant.findUnique({ where: { id } });
   }

@@ -16,6 +16,16 @@ export class RestaurantController {
     return this.restaurantService.findAll();
   }
 
+  @Get('count')
+  count() {
+    return this.restaurantService.countRestaurantUsers();
+  }
+
+  @Get('users')
+  restaurantUsers() {
+    return this.restaurantService.findRestaurantUsers();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.restaurantService.findOne(id);

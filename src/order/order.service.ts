@@ -11,7 +11,10 @@ export class OrderService {
   }
 
   async findAll() {
-    return this.prisma.order.findMany();
+    return this.prisma.order.findMany({
+      include: { restaurant: true },
+      orderBy: { orderDate: 'desc' },
+    });
   }
 
   async findByRestaurantId(restaurantId: string) {
